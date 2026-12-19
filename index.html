@@ -1477,6 +1477,9 @@
         }
         if (keyCode === 90 && autoState[90]) {
           stopAutoZ();
+          if (e) e.style.background = "#222";
+          __triggerEvent(document.getElementById("canvas"), "keyup", 90);
+          return;
         }
 
         if (e) e.style.background = "red";
@@ -1526,16 +1529,6 @@
             if (btnEl) btnEl.style.background = "#222";
             __triggerEvent(document.getElementById("canvas"), "keyup", 16);
           }
-        }
-      }
-
-      function toggleAutoKey(keyCode, isAuto) {
-        autoState[keyCode] = isAuto;
-        var btnEl = keyCode === 90 ? document.getElementById("btnZ") : document.getElementById("btnShift");
-        if (isAuto) {
-          kd(btnEl, keyCode);
-        } else {
-          ku(btnEl, keyCode);
         }
       }
 
